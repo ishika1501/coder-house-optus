@@ -1,0 +1,140 @@
+/* Mentor Section */
+.mentor-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    margin-top: 5%;
+    background: linear-gradient(90deg, #C6E894, #ffffff, #99C05F);
+}
+
+/* Your existing highlight style */
+.highlight {
+    color: #4caf50;
+    font-weight: bold;
+  }
+  
+  /* Fancy underline animation */
+  .highlight-fancy {
+    position: relative;
+    padding-bottom: 6px;
+  }
+  
+  .highlight-fancy::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: #4caf50;
+    transition: width 0.5s ease;
+    border-radius: 2px;
+  }
+  
+  /* on hover of heading – underline grows */
+  .fancy-title:hover .highlight-fancy::after {
+    width: 100%;
+  }
+  
+
+
+.mentor-title {
+    text-align: center;
+}
+
+.mentors-heading {
+    font-size: clamp(3rem, 5vw, 4rem);
+    color: #333;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.highlight {
+    color: #4caf50;
+    font-weight: bold;
+}
+
+/* Infinity scroll container */
+.scroll-wrapper {
+    width: 100%;
+    position: relative;
+    padding: 20px 0;
+    margin-bottom: 250px;
+}
+
+.scrolling-track {
+    display: inline-flex;
+    width: max-content;
+    animation: scrollMentors 60s linear infinite;
+}
+
+/* Mentor Cards */
+.mentor-scroll-card {
+    flex-shrink: 0;
+    margin: 0 20px;
+    width: 360px;
+    height: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+}
+
+/* Make image smaller inside the box */
+.mentor-scroll-card img {
+    width: 95%;
+    height: 70%;
+    object-fit: contain; /* Do not crop image */
+}
+
+@keyframes scrollMentors {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Responsive */
+@media (max-width:768px) {
+    .mentor-scroll-card {
+        width: 260px;
+        height: 200px;
+    }
+    .mentor-scroll-card img {
+        width: 75%;
+        height: 75%;
+    }
+
+    .scroll-wrapper {
+        width: 100%;
+        position: relative;
+        padding: 20px 0;
+        margin-bottom: 100px;
+    }
+
+}
+
+@media (max-width:480px) {
+    .mentor-scroll-card {
+        width: 200px;
+        height: 150px;
+        margin: 0 12px;
+    }
+    .mentor-scroll-card img {
+        width: 80%;
+        height: 80%;
+    }
+    .mentors-heading {
+        font-size: clamp(2.2rem, 6vw, 2.8rem);
+    }
+    .scroll-wrapper {
+        width: 100%;
+        position: relative;
+        padding: 20px 0;
+        margin-bottom: 100px;
+    }
+}
